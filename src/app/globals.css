@@ -1,0 +1,143 @@
+@import "tailwindcss";
+@import "katex/dist/katex.min.css";
+
+@layer base {
+  :root {
+    --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: "JetBrains Mono", "Cascadia Code", ui-monospace, SFMono-Regular, Menlo, monospace;
+    --bg-canvas: #f8f8f6;
+    --bg-surface: #ffffff;
+    --border-subtle: #e7e5e0;
+    --text-primary: #18181b;
+    --text-muted: #64748b;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* Markdown & academic prose styling for AI tutor answers */
+.study-prose {
+  font-size: 0.96875rem;
+  line-height: 1.72;
+  color: #1e293b;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.study-prose > *:first-child {
+  margin-top: 0;
+}
+
+.study-prose > *:last-child {
+  margin-bottom: 0;
+}
+
+.study-prose h1,
+.study-prose h2,
+.study-prose h3,
+.study-prose h4 {
+  font-weight: 600;
+  color: #0f172a;
+  margin-top: 1.25em;
+  margin-bottom: 0.5em;
+  line-height: 1.35;
+}
+
+.study-prose h2 {
+  font-size: 1.125rem;
+}
+
+.study-prose h3 {
+  font-size: 1rem;
+}
+
+.study-prose p {
+  margin-top: 0.65em;
+  margin-bottom: 0.65em;
+}
+
+.study-prose ul,
+.study-prose ol {
+  margin-top: 0.5em;
+  margin-bottom: 0.75em;
+  padding-left: 1.35em;
+}
+
+.study-prose ul {
+  list-style-type: disc;
+}
+
+.study-prose ol {
+  list-style-type: decimal;
+}
+
+.study-prose li {
+  margin-top: 0.3em;
+  margin-bottom: 0.3em;
+}
+
+.study-prose code {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+  font-size: 0.85em;
+  background-color: #f1f5f9;
+  color: #0f172a;
+  padding: 0.15em 0.35em;
+  border-radius: 0.3rem;
+}
+
+.study-prose pre {
+  background-color: #0f172a;
+  color: #f8fafc;
+  padding: 0.9rem 1rem;
+  border-radius: 0.65rem;
+  overflow-x: auto;
+  max-width: 100%;
+  margin: 0.85em 0;
+}
+
+.study-prose pre code {
+  background-color: transparent;
+  color: inherit;
+  padding: 0;
+}
+
+.study-prose blockquote {
+  border-left: 3px solid #cbd5e1;
+  padding-left: 0.9rem;
+  color: #475569;
+  margin: 0.75em 0;
+}
+
+.study-prose table {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  margin: 0.85em 0;
+  font-size: 0.875rem;
+}
+
+.study-prose th,
+.study-prose td {
+  border: 1px solid #e2e8f0;
+  padding: 0.45rem 0.65rem;
+  text-align: left;
+}
+
+.study-prose th {
+  background-color: #f8fafc;
+  font-weight: 600;
+}
+
+.study-prose .katex-display {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.4rem 0;
+}
