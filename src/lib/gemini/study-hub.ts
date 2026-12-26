@@ -1,5 +1,10 @@
 import { Type } from "@google/genai";
-import { GEMINI_CHAT_MODEL, getGeminiClient } from "./client";
+import {
+  GEMINI_CHAT_MODEL,
+  getGeminiClient,
+  STRICT_LATEX_RULES,
+} from "./client";
+import { normalizeMathMarkdown } from "@/lib/markdown/normalize-math";
 import type { StudyMaterialType } from "@/types/app";
 
 interface GenerateStudyMaterialInput {
@@ -48,6 +53,7 @@ export async function generateStudyMaterial(
       ? `Focus specifically on: ${input.focusTopic}.`
       : "Synthesize the most important material across the provided excerpts.",
     instructions,
+    STRICT_LATEX_RULES,
     `\n--- COURSE MATERIAL EXCERPTS ---\n${input.contextBlocks.join("\n\n")}`,
   ].join("\n\n");
 
@@ -91,6 +97,6 @@ export async function generateStudyMaterial(
       (isFormulaSheet
         ? `${input.focusTopic || input.courseName} — Formula Sheet`
         : `${input.focusTopic || input.courseName} — Concept Summary`),
-    content: parsed.content.trim(),
+    content: normalizeMathMarkdown(parsed.content.trim()),
   };
 }

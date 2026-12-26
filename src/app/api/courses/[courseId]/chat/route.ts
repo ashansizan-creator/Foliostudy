@@ -2,7 +2,11 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import type { Content, Part } from "@google/genai";
 import { createClient } from "@/lib/supabase/server";
-import { GEMINI_CHAT_MODEL, getGeminiClient } from "@/lib/gemini/client";
+import {
+  GEMINI_CHAT_MODEL,
+  getGeminiClient,
+  STRICT_LATEX_RULES,
+} from "@/lib/gemini/client";
 import { ensureGeminiFileUri } from "@/lib/gemini/files";
 import type { ChatCitation } from "@/types/app";
 import type { Json } from "@/types/database";
@@ -258,7 +262,8 @@ export async function POST(
       `Answer the student's question grounded strictly in the provided course PDF excerpts and/or attached PDF documents.`,
       `Guidelines:`,
       `- Cite sources inline using the format [Document Title, p. X] whenever referencing facts, definitions, formulas, or claims from the PDFs.`,
-      `- Use clean Markdown formatting (headings, bullet lists, tables, and LaTeX math with $...$ or $$...$$ when appropriate).`,
+      `- Use clean Markdown formatting (headings, bullet lists, tables).`,
+      STRICT_LATEX_RULES,
       `- If the uploaded PDFs do not contain enough information to answer the question, explicitly say so instead of fabricating course content, and suggest what document or topic might help.`,
       scopedDocs.length === 0
         ? `- Note: No indexed PDFs are currently selected or uploaded in this course folder. Politely let the user know they should upload PDFs in the Files tab first.`

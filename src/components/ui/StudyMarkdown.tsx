@@ -4,6 +4,7 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
+import { normalizeMathMarkdown } from "@/lib/markdown/normalize-math";
 
 /**
  * Converts verbose inline citations like `[Some Long Textbook Title, p. 12]`
@@ -44,11 +45,13 @@ export function StudyMarkdown({
   className = "",
   onCitationClick,
 }: StudyMarkdownProps) {
+  const prepared = formatInlineCitations(normalizeMathMarkdown(content));
+
   return (
     <div className={`study-prose ${className}`}>
       <ReactMarkdown
         remarkPlugins={[remarkGfm, remarkMath]}
-        rehypePlugins={[rehypeKatex]}
+        rehypePlugins={[[rehypeKatex, { throwOnError: false, strict: false }]]}
         components={{
           a: ({ href, children, ...props }) => {
             if (href?.startsWith("#cite|")) {
@@ -80,7 +83,7 @@ export function StudyMarkdown({
           },
         }}
       >
-        {formatInlineCitations(content)}
+        {prepared}
       </ReactMarkdown>
     </div>
   );

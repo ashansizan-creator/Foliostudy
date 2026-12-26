@@ -1,5 +1,10 @@
 import { Type, type Part } from "@google/genai";
-import { GEMINI_CHAT_MODEL, getGeminiClient } from "./client";
+import {
+  GEMINI_CHAT_MODEL,
+  getGeminiClient,
+  STRICT_LATEX_RULES,
+} from "./client";
+import { normalizeMathMarkdown } from "@/lib/markdown/normalize-math";
 import type {
   QuestionType,
   QuizDifficulty,
@@ -74,6 +79,7 @@ export async function generatePracticeQuiz(
     `1. Never invent facts, theorems, or numbers not supported by the course materials.`,
     `2. Every question MUST include 'explanation', 'sourceDocument' (exact document title from the excerpts), 'sourcePage' (integer page number, default 1), and a short 'topic' label (2-4 words).`,
     `3. Give each question a unique short id like "q1", "q2", etc.`,
+    STRICT_LATEX_RULES,
     pastExamDirective,
     input.contextBlocks.length > 0
       ? `\n--- COURSE MATERIAL EXCERPTS (FACTUAL SOURCE) ---\n${input.contextBlocks.join("\n\n")}`
@@ -165,15 +171,15 @@ export async function generatePracticeQuiz(
     return {
       id: q.id || `q${idx + 1}`,
       type: resolvedType,
-      question: q.question,
+      question: normalizeMathMarkdown(q.question),
       options:
         resolvedType === "true_false"
           ? ["True", "False"]
           : resolvedType === "mcq"
-            ? q.options ?? []
+            ? (q.options ?? []).map((opt) => normalizeMathMarkdown(opt))
             : [],
-      correctAnswer: q.correctAnswer,
-      explanation: q.explanation,
+      correctAnswer: normalizeMathMarkdown(q.correctAnswer),
+      explanation: normalizeMathMarkdown(q.explanation),
       sourceDocument: q.sourceDocument || "Course Material",
       sourcePage:
         typeof q.sourcePage === "number" && q.sourcePage > 0 ? q.sourcePage : 1,
@@ -184,7 +190,7 @@ export async function generatePracticeQuiz(
             ? q.marks
             : 10
           : 1,
-      rubric: q.rubric || undefined,
+      rubric: q.rubric ? normalizeMathMarkdown(q.rubric) : undefined,
     };
   });
 
